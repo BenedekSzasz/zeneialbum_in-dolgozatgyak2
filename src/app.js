@@ -56,8 +56,8 @@ function totalLength(albumList){
         count += album.hossz;
     }
     console.log("count: "+count);
-    let msg = "Összes hossz: "+ count;
-    doc.totalLength.textContent = msg;
+    let msg = "Összes hossz: ";
+    doc.totalLength.textContent = msg + count;
 }
 
 
