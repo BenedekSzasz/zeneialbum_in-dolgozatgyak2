@@ -21,9 +21,14 @@ const doc = {
 function render(albumList) {
     var rows = "";
     for (const album of albumList) {
+        console.log(album.eloado);
+        var text = "";
+        if (album.hossz > 50){
+            text = "Dupla album";
+        }
         var row = `
             <tr>
-                <td>${album.eloado}</td>
+                <td>${album.eloado} <span class="badge text-bg-danger">${text}</span></td>
                 <td>${album.cim}</td>
                 <td>${album.ev}</td>
                 <td>${album.mufaj}</td>
@@ -35,5 +40,16 @@ function render(albumList) {
     doc.tbody.innerHTML += rows;
 }
 
+function totalLength(albumList){
+    let count = 0;
+    for (let album of albumList){
+        count += album.hossz;
+    }
+    console.log("count: "+count);
+    let msg = "Összes hossz: "+ count;
+    doc.totalLength.textContent = msg;
+}
+
 
 render(albumList);
+render(totalLength(albumList));
